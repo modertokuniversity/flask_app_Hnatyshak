@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="07a9a886-99ec-43ad-a485-1c6d3ec4b23b" name="Changes" comment="">
       <change afterPath="$PROJECT_DIR$/.flaskenv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

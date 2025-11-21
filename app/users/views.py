@@ -9,7 +9,6 @@ from flask import (
 )
 
 from app.users import users_bp
-from app.forms import LoginForm
 
 
 @users_bp.route("/hi/<name>")
@@ -29,32 +28,19 @@ VALID_PASSWORD = "12345"
 
 @users_bp.route("/login", methods=["GET", "POST"])
 def login():
-    form = LoginForm()
-    last_login = session.get("login_last")
-
-    if form.validate_on_submit():
-        username = form.username.data
-        password = form.password.data
+    if request.method == "POST":
+        username = request.form.get("username")
+        password = request.form.get("password")
 
         if username == VALID_USERNAME and password == VALID_PASSWORD:
             session["user"] = username
-            session["remember"] = bool(form.remember.data)
-            session["login_last"] = {
-                "username": username,
-                "remember": bool(form.remember.data),
-            }
-
-            remember_text = "з опцією 'remember'" if form.remember.data else "без опції 'remember'"
-            flash(f"Вхід успішний для {username} ({remember_text})", "success")
+            flash("Вхід успішний!", "success")
             return redirect(url_for("users.profile"))
         else:
             flash("Невірні дані автентифікації", "danger")
             return redirect(url_for("users.login"))
 
-    if request.method == "POST":
-        flash("Будь ласка, виправте помилки у формі входу", "danger")
-
-    return render_template("users/login.html", title="Вхід", form=form, last_login=last_login)
+    return render_template("users/login_simple.html", title="Вхід")
 
 
 @users_bp.route("/profile", methods=["GET", "POST"])

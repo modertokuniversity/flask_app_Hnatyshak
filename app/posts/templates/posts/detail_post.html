@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article class="mb-4">
+  <header class="mb-3">
+    <h1 class="mb-1">{{ post.title }}</h1>
+    <div class="text-muted small">
+      {{ post.category|upper }} · {{ post.posted.strftime('%Y-%m-%d %H:%M') }}
+      · author: {{ post.author }}
+    </div>
+  </header>
+
+  <p>{{ post.content }}</p>
+</article>
+
+<div class="d-flex gap-2">
+  <a href="{{ url_for('posts.update_post', post_id=post.id) }}" class="btn btn-outline-primary">
+    Edit
+  </a>
+
+  <a href="{{ url_for('posts.delete_post', post_id=post.id) }}" class="btn btn-outline-danger">
+    Delete
+  </a>
+
+  <a href="{{ url_for('posts.list_posts') }}" class="btn btn-secondary ms-auto">
+    Back to list
+  </a>
+</div>
+{% endblock %}

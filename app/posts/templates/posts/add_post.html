@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "macros/form_macros.html" import render_field %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{{ title }}</h1>
+
+<form method="post" action="" class="col-lg-8" novalidate>
+  {{ form.csrf_token }}
+
+  {{ render_field(form.title) }}
+  {{ render_field(form.content, rows=5) }}
+
+  <div class="form-check mb-3">
+    {{ form.enabled(class="form-check-input", id="enabled") }}
+    <label class="form-check-label" for="enabled">
+      {{ form.enabled.label.text }}
+    </label>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      {{ render_field(form.publish_date) }}
+    </div>
+    <div class="col-md-6">
+      {{ render_field(form.category) }}
+    </div>
+  </div>
+
+  {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

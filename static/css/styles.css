@@ -1,0 +1,99 @@
+/*
+   -------------------------
+   Темно-синій: #0b1f3b
+   Світло-сірий фон: #f5f5f7
+   Трохи темніший сірий: #e0e0e5
+*/
+
+:root {
+    --primary: #0b1f3b;
+    --bg-light: #f5f5f7;
+    --bg-card: #ffffff;
+    --border-soft: #e0e0e5;
+    --text-main: #1f1f25;
+    --text-muted: #6c6f7a;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+}
+
+
+.navbar-custom {
+    background-color: var(--primary) !important;
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+    color: #f5f5f7 !important;
+    font-weight: 500;
+}
+
+.navbar-custom .nav-link.active {
+    border-bottom: 2px solid #ffffff;
+}
+
+/* Hero-картка з фото */
+.hero-card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--border-soft);
+}
+
+.hero-photo {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 999px;
+    box-shadow: 0 10px 25px rgba(11, 31, 59, 0.45);
+    border: 4px solid var(--bg-light);
+}
+
+.hero-name {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.hero-role {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+/* Секції резюме */
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.section-block {
+    background: rgba(255,255,255,0.9);
+    border-radius: 18px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-soft);
+}
+
+
+a {
+    color: var(--primary);
+}
+
+a:hover {
+    color: #132c5e;
+}
+
+/* Футер */
+.site-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--border-soft);
+    color: var(--text-muted);
+}

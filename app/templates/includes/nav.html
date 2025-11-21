@@ -6,14 +6,32 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
+
         <li class="nav-item">
-          <a class="nav-link{% if request.path == url_for('resume') %} active{% endif %}"
-             href="{{ url_for('resume') }}">Резюме</a>
+          <a class="nav-link{% if request.path == '/' or request.path.startswith('/resume') %} active{% endif %}"
+             href="{{ url_for('resume') }}">Головна / Резюме</a>
         </li>
+
         <li class="nav-item">
-          <a class="nav-link{% if request.path == url_for('contacts') %} active{% endif %}"
+          <a class="nav-link{% if request.path.startswith('/contacts') %} active{% endif %}"
              href="{{ url_for('contacts') }}">Контакти</a>
         </li>
+
+        <li class="nav-item">
+          <a class="nav-link{% if request.path.startswith('/users/profile') %} active{% endif %}"
+             href="{{ url_for('users.profile') }}">Профіль</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link{% if request.path.startswith('/users/login') %} active{% endif %}"
+             href="{{ url_for('users.login') }}">Вхід</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link{% if request.path.startswith('/products') %} active{% endif %}"
+             href="{{ url_for('products.list_products') }}">Проєкти</a>
+        </li>
+
       </ul>
     </div>
   </div>

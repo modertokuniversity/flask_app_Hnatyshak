@@ -1,0 +1,22 @@
+{# універсальний макрос для полів форми #}
+{% macro render_field(field, placeholder='', rows=None) %}
+  <div class="mb-3">
+    {{ field.label(class="form-label") }}
+
+    {# якщо передали rows (для textarea) #}
+    {% if rows is not none %}
+      {{ field(class="form-control", placeholder=placeholder, rows=rows) }}
+    {% else %}
+      {{ field(class="form-control", placeholder=placeholder) }}
+    {% endif %}
+
+    {# вивід помилок під полем #}
+    {% if field.errors %}
+      <div class="text-danger small mt-1">
+        {% for error in field.errors %}
+          <div>{{ error }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}

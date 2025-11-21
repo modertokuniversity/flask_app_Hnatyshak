@@ -1,28 +1,33 @@
 {% extends "base.html" %}
+{% from "macros/form_macros.html" import render_field %}
 
 {% block title %}Контакти{% endblock %}
 
 {% block content %}
-<h1 class="mb-4">Контакти</h1>
+<h1 class="mb-4">Контактна форма</h1>
 
-<p>Форма-заглушка для зв'язку.</p>
+<form method="post" action="{{ url_for('contacts') }}" class="col-lg-8" novalidate>
+  {{ form.csrf_token }}
 
-<form method="post" action="#" class="col-md-6">
-  <div class="mb-3">
-    <label for="name" class="form-label">Ім'я</label>
-    <input type="text" id="name" name="name" class="form-control" required>
-  </div>
+  {{ render_field(form.name) }}
+  {{ render_field(form.email) }}
+  {{ render_field(form.phone, placeholder='+380XXXXXXXXX') }}
+  {{ render_field(form.subject) }}
+  {{ render_field(form.message, rows=4) }}
 
-  <div class="mb-3">
-    <label for="email" class="form-label">Email</label>
-    <input type="email" id="email" name="email" class="form-control" required>
-  </div>
-
-  <div class="mb-3">
-    <label for="message" class="form-label">Повідомлення</label>
-    <textarea id="message" name="message" rows="4" class="form-control" required></textarea>
-  </div>
-
-  <button type="submit" class="btn btn-primary">Надіслати</button>
+  {{ form.submit(class="btn btn-primary") }}
 </form>
+
+{% if last_data %}
+  <hr class="my-4">
+  <h2 class="h5">Останнє надіслане повідомлення</h2>
+  <table class="table table-sm table-bordered">
+    <tr><th>Ім'я</th><td>{{ last_data.name if last_data.name is defined else last_data["name"] }}</td></tr>
+    <tr><th>Email</th><td>{{ last_data.email if last_data.email is defined else last_data["email"] }}</td></tr>
+    <tr><th>Телефон</th><td>{{ last_data.phone if last_data.phone is defined else last_data["phone"] }}</td></tr>
+    <tr><th>Тема</th><td>{{ last_data.subject if last_data.subject is defined else last_data["subject"] }}</td></tr>
+    <tr><th>Повідомлення</th><td>{{ last_data.message if last_data.message is defined else last_data["message"] }}</td></tr>
+    <tr><th>Час</th><td>{{ last_data.timestamp if last_data.timestamp is defined else last_data["timestamp"] }}</td></tr>
+  </table>
+{% endif %}
 {% endblock %}

@@ -2,7 +2,7 @@ from flask import Flask
 
 app = Flask(__name__)
 
-# секретний ключ для сесій і flash
+# секретний ключ для сесій, CSRF і flash
 app.config["SECRET_KEY"] = "change_me_to_random_string"
 
 from app import views

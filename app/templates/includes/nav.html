@@ -13,7 +13,7 @@
         </li>
 
         <li class="nav-item">
-          <a class="nav-link{% if request.path.startswith('/contacts') %} active{% endif %}"
+          <a class="nav-link{% if request.path.startswith('/contacts') or request.path.startswith('/contact') %} active{% endif %}"
              href="{{ url_for('contacts') }}">Контакти</a>
         </li>
 

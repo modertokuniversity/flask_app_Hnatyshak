@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.title }}{% endblock %}
+{% block content %}
+  <h2>{{ recipe.title }}</h2>
+  <p><strong>Категорія:</strong> {{ recipe.category.name }}</p>
+  <p><strong>Час приготування:</strong> {{ recipe.cooking_time }} хв</p>
+  <p class="mt-3">{{ recipe.description }}</p>
+
+  <div class="mt-4">
+    <a href="{{ url_for('recipes.edit_recipe', recipe_id=recipe.id) }}" class="btn btn-warning">Редагувати</a>
+    <form method="post" action="{{ url_for('recipes.delete_recipe', recipe_id=recipe.id) }}" class="d-inline"
+          onsubmit="return confirm('Точно видалити рецепт?');">
+      <button type="submit" class="btn btn-danger">Видалити</button>
+    </form>
+    <a href="{{ url_for('recipes.list_recipes') }}" class="btn btn-secondary ms-2">Назад до списку</a>
+  </div>
+{% endblock %}

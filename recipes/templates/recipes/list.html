@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Мої рецепти{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Мої рецепти</h2>
+    <a href="{{ url_for('recipes.create_recipe') }}" class="btn btn-success">Новий рецепт</a>
+  </div>
+
+  <form class="row g-2 mb-3" method="get">
+    <div class="col-md-6">
+      <input type="text" name="q" class="form-control" placeholder="Пошук за назвою" value="{{ search }}">
+    </div>
+    <div class="col-md-3">
+      <select name="sort" class="form-select">
+        <option value="title" {% if sort == 'title' %}selected{% endif %}>За назвою</option>
+        <option value="time" {% if sort == 'time' %}selected{% endif %}>За часом приготування</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <button type="submit" class="btn btn-outline-primary w-100">Застосувати</button>
+    </div>
+  </form>
+
+  {% if recipes %}
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Назва</th>
+          <th>Категорія</th>
+          <th>Час (хв)</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in recipes %}
+          <tr>
+            <td>{{ r.title }}</td>
+            <td>{{ r.category.name }}</td>
+            <td>{{ r.cooking_time }}</td>
+            <td class="text-end">
+              <a href="{{ url_for('recipes.recipe_detail', recipe_id=r.id) }}" class="btn btn-sm btn-primary">Деталі</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Поки немає жодного рецепту. Створіть перший!</p>
+  {% endif %}
+{% endblock %}

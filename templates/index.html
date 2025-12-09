@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Головна - Рецепти{% endblock %}
+{% block content %}
+  <div class="text-center">
+    <h1 class="mb-3">CRUD модуль "Рецепти страв"</h1>
+    <p>Авторизація, категорії, власні рецепти, пошук, сортування.</p>
+    {% if current_user.is_authenticated %}
+      <a class="btn btn-primary" href="{{ url_for('recipes.list_recipes') }}">Перейти до моїх рецептів</a>
+    {% else %}
+      <a class="btn btn-primary me-2" href="{{ url_for('auth.login') }}">Увійти</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('auth.register') }}">Зареєструватися</a>
+    {% endif %}
+  </div>
+{% endblock %}
